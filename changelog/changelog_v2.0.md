@@ -1,28 +1,6 @@
-# Changelog: Version 1.0 to Version 2.0
+This file documents newly added routes, updates to the algorithm for computing shortest travel times between prefectures, and corrections to existing routes.
 
-This document records the changes between **Version 1.0** (the original dataset published with Ma and Tang, 2024) and **Version 2.0** (the current dataset). The three main changes are: (1) replacing the Fast Marching Method with Dijkstra's algorithm for computing travel times, (2) extending the data from 2018 to 2024, and (3) correcting and supplementing the pre-2018 data.
-
-## Table of Contents
-
-1. [Changes to Algorithm](#1-changes-to-algorithm)
-2. [New Data: 2018 to 2024](#2-new-data-2018-to-2024)
-3. [Modifications to Pre-2018 Data](#3-modifications-to-pre-2018-data)
-4. [Summary Statistics](#4-summary-statistics)
-5. [2025 Update](#5-2025-update)
-
----
-
-# 1. Changes to Algorithm
-
-We initially used the **Fast Marching Method (FMM)** to generate travel-time (or distance) fields. FMM formulates the propagation process via the Eikonal equation $|\nabla T(\mathbf{x})| \cdot F(\mathbf{x})=1$ and advances the wavefront using a **narrow-band** strategy with an **upwind discretization**. When the speed field $F(\mathbf{x})$ is smooth and strictly positive and the discretization is monotone, FMM provides an efficient approximation to an isotropic, continuous "all-directions" travel-time solution. However, under our rasterized network representation and year-to-year comparison framework, FMM exhibits an unacceptable drawback: **excessive sensitivity of the numerical solution to local structural perturbations**. Even when a given road segment does not change, construction or modification of nearby roads alters the set of globally optimal routes. In our implementation, the narrow-band marching procedure relies on local updates and acceptance order, so structural changes to nearby segments can induce unstable reordering of wavefront updates, producing disproportionate fluctuations in travel times and reducing reproducibility across years. Because our analysis critically relies on robust measurement of annual network changes, this sensitivity constitutes a methodological bottleneck.
-
-To address this limitation, we replace FMM with **Dijkstra's shortest-path algorithm** on a discrete raster graph to compute minimum-cost travel times. Dijkstra's method uses a global priority queue and "settles" nodes in non-decreasing cost order, guaranteeing global optimality under the specified neighborhood connectivity and edge weights. Relative to the FMM-based continuous-wavefront approximation and its local update mechanism, this graph-search formulation provides more consistent behavior under local network modifications and substantially improves reproducibility in our setting. We adopt **8-neighborhood** connectivity (horizontal, vertical, and diagonal moves) to mitigate the strong directional bias of 4-neighborhood grids. Although 8-neighborhood propagation is still a discrete approximation to continuous all-directions propagation and may introduce grid-metric anisotropy that accumulates with path length, our empirical comparison shows that the **year-over-year (YoY) differences** between the two versions are small overall. The discretization-induced deviations are well controlled at the current grid resolution and do not materially affect the key quantitative conclusions regarding annual network changes.
-
-Adopting Dijkstra's algorithm does not impose a prohibitive computational burden in our setting. We implement a multi-source variant that substantially reduces runtime while preserving the stability and cross-year comparability gains described above.
-
----
-
-# 2. New Data: 2018 to 2024
+# New data: 2018 to 2024
 
 We have added new data for 2018–2024, covering high-speed rail (HSR), conventional rail, highways, and national roads. The data sources are listed below.
 
