@@ -5,7 +5,7 @@ clear;
 addpath('codes');
 
 % Required inputs
-year_list   = [1994 2024];
+year_list   = [1994 2025];
 mode_list   = {'road','rail_pass','rail_good'};
 
 % The input file that contains the coordinates of the origins and
