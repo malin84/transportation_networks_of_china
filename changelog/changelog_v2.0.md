@@ -310,7 +310,7 @@ We label the original data as **v1.0** and the updated version (with revised rou
 
 # 5. 2025 Update
 
-This update (1) extends the transportation network and travel-time data through **2025**, (2) back-fills segments that opened before 2025 but were missing from the previous release, and (3) revises the affected prefecture-pair travel times for 2014–2024. Existing segment IDs are unchanged.
+This update (1) extends the transportation network and travel-time data through **2025**, (2) back-fills segments that opened before 2025 but were missing from the previous release, (3) revises some existing segments, and (4) updates the affected prefecture-pair travel times for 2014–2024. Existing segment IDs are unchanged.
 
 ## 5.1 New data: 2025
 
@@ -375,9 +375,21 @@ The mean location is the mean longitude and mean latitude of all pixels of the s
 | `road_4579` | 2024 | highway | 109.65, 31.54 |
 
 
-## 5.3 Revised prefecture-pair travel times, 2014–2024
+## 5.3 Revisions to existing segments
 
-Because the back-filled segments enter the network in their opening year, the prefecture-pair travel times for some earlier years differ from the previous release. The table compares the two releases pair by pair (matched by `origin` and `destination`) and counts the pairs that changed by more than $10^{-6}$ hours.
+**Wari Railway (瓦日铁路), `rail_738`–`rail_746`.** The rate changes from GT1G to GT1, and `year_std` changes from 2017 to 2006. In addition:
+* *Usage type*: changes from goods to both from 2019 onward, so these segments enter the passenger-rail network in 2019.
+* *Design speed*: the design speed of `rail_746` (26 pixels) rises from 80 to 120 km/h on 4 pixels and from 100 to 160 km/h on 22 pixels, from 2014 onward. The design speeds of `rail_738`–`rail_745` are unchanged.
+
+**Pixel mappings.** The pixels of 9 rail and 21 road segments are revised. Pixels are added to all of them except `road_2640`, which loses 6 pixels. The number of pixels added (+) or removed (−) is in parentheses.
+* *Rail*: `rail_46` (+1), `rail_424` (+13), `rail_664` (+1), `rail_707` (+2), `rail_708` (+3), `rail_726` (+4), `rail_801` (+2), `rail_804` (+1), `rail_818` (+3).
+* *Road*: `road_6` (+2), `road_558` (+2), `road_564` (+1), `road_739` (+1), `road_814` (+7), `road_879` (+1), `road_1020` (+4), `road_1036` (+1), `road_1082` (+2), `road_1110` (+1), `road_1117` (+3), `road_1157` (+6), `road_1194` (+1), `road_1410` (+1), `road_1917` (+7), `road_2030` (+1), `road_2628` (+1), `road_2640` (−6), `road_2848` (+1), `road_4156` (+4), `road_4423` (+1).
+
+These pixel revisions also apply to the pixel-level files of earlier years in which the segments are in use, including years before 2014.
+
+## 5.4 Revised prefecture-pair travel times, 2014–2024
+
+Because the back-filled segments (Section 5.2) enter the network in their opening year and some existing segments are revised (Section 5.3), the prefecture-pair travel times for some earlier years differ from the previous release. The table compares the two releases pair by pair (matched by `origin` and `destination`) and counts the pairs that changed by more than $10^{-6}$ hours.
 
 | File | Years revised | Pairs changed per year | Largest absolute change (hours) |
 |------|---------------|------------------------|---------------------------------|
@@ -387,12 +399,12 @@ Because the back-filled segments enter the network in their opening year, the pr
 
 Notes:
 * *File*: the prefecture-pair travel-time file in `pref_pair/`. Each file covers the same 38,781 prefecture pairs in both releases.
-* *Years revised*: the years affected by the back-filled segments, from the opening year of the earliest back-filled segment that the mode can use to 2024: 2014 for freight rail (Wari Railway, `rail_1013`), 2017 for passenger rail (Quzhou–Jiujiang Railway, `rail_1015`; the Wari Railway carries passengers only from 2019, and the Zhunchi and Liuhong railways are freight-only), and 2022 for roads (`road_4553`–`road_4555`).
+* *Years revised*: the years in which at least one prefecture pair changed. They run from the opening year of the earliest back-filled segment that the mode can use to 2024: 2014 for freight rail (Wari Railway, `rail_1013`), 2017 for passenger rail (Quzhou–Jiujiang Railway, `rail_1015`; the Wari Railway carries passengers only from 2019, and the Zhunchi and Liuhong railways are freight-only), and 2022 for roads (`road_4553`–`road_4555`).
 * *Pairs changed per year*: the smallest and the largest number of prefecture pairs, across the revised years, whose travel time changed by more than $10^{-6}$ hours.
 * *Largest absolute change (hours)*: the largest absolute difference between the two releases, over all prefecture pairs and revised years. Every revised travel time is shorter than in the previous release.
 
 In all other years, no prefecture pair changed by more than $10^{-6}$ hours.
 
-## 5.4 Segment IDs
+## 5.5 Segment IDs
 
 All segment IDs of the previous release (`rail_1`–`rail_1012` and `road_1`–`road_4552`) still refer to the same segments. Every segment added in this update, whether back-filled or opened in 2025, is appended after the existing ranges (`rail_1013`–`rail_1041` and `road_4553`–`road_4722`). The same IDs are used in `seg_info_*.csv`, `seg_year_*.csv`, `seg_pixel_*.csv`, and all `pixel_info_*.csv` files. Segment IDs therefore no longer follow the opening year; use the `year` column in `seg_info_*.csv` for the opening year.
