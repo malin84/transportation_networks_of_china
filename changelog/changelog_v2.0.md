@@ -1,6 +1,6 @@
-# Changelog: Version 1.0 to Version 2.0
+# Changelog: Version 1.0 to Version 2.1
 
-This document records the changes between **Version 1.0** (the original dataset published with Ma and Tang, 2024) and **Version 2.0** (the current dataset). The three main changes are: (1) replacing the Fast Marching Method with Dijkstra's algorithm for computing travel times, (2) extending the data from 2018 to 2024, and (3) correcting and supplementing the pre-2018 data.
+This document records the changes between **Version 1.0** (the original dataset published with Ma and Tang, 2024) and **Version 2.0**, and between Version 2.0 and **Version 2.1** (the current dataset). The three main changes in Version 2.0 are: (1) replacing the Fast Marching Method with Dijkstra's algorithm for computing travel times, (2) extending the data from 2018 to 2024, and (3) correcting and supplementing the pre-2018 data. The changes in Version 2.1 are described in [Section 5](#5-2025-update).
 
 ## Table of Contents
 
@@ -310,7 +310,7 @@ We label the original data as **v1.0** and the updated version (with revised rou
 
 # 5. 2025 Update
 
-This update (1) extends the transportation network and travel-time data through **2025**, (2) back-fills segments that opened before 2025 but were missing from the previous release, (3) revises some existing segments, and (4) updates the affected prefecture-pair travel times for 2014–2024. Existing segment IDs are unchanged.
+This update, released as **v2.1**, (1) extends the transportation network and travel-time data through **2025**, (2) back-fills segments that opened before 2025 but were missing from the previous release, (3) revises some existing segments, and (4) updates the affected prefecture-pair travel times for 2014–2024. Existing segment IDs are unchanged.
 
 ## 5.1 New data: 2025
 

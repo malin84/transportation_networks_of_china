@@ -38,10 +38,16 @@ The folder [sample_codes](sample_codes/) contains sample code for computing trav
 
 ## Dataset Versions
 
-The current release is **Version 2.0**. The main changes from Version 1.0 are:
+The current release is **Version 2.1**. The main changes from Version 2.0 are:
+
+1. **New data:** The dataset now covers 1994 to 2025.
+2. **Back-filled segments:** Road and railroad segments that opened between 2014 and 2024 but were missing from Version 2.0 have been added. Existing segment IDs are unchanged.
+3. **Data revisions:** Some existing segments have been revised. Together with the back-filled segments, these revisions change some prefecture-pair travel times for 2014–2024.
+
+The main changes from Version 1.0 to Version 2.0 are:
 
 1. **Algorithm:** Travel time is now computed using Dijkstra's shortest-path algorithm on an 8-neighbor raster graph instead of the Fast Marching Method (FMM). This change improves year-over-year comparability by eliminating FMM's excessive sensitivity to local structural perturbations.
-2. **New data:** The dataset now covers 1994 to 2025, extending the original 1994–2017 coverage with roads, highways, railroads, and high-speed rail built between 2018 and 2025.
+2. **New data:** The coverage was extended from the original 1994–2017 to 1994–2024, adding roads, highways, railroads, and high-speed rail built between 2018 and 2024.
 3. **Data corrections:** Several pre-2018 road and railroad segments have been corrected or updated based on new source materials.
 
 For a detailed list of all changes, see the [changelog](changelog/changelog_v2.0.md).
