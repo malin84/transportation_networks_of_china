@@ -36,6 +36,16 @@ The current version covers the transportation network from 1994 to 2025.
 
 The folder [sample_codes](sample_codes/) contains sample code for computing travel time between any two pixels using Dijkstra's algorithm. See the readme file in that folder for details.
 
+## Dataset Versions
+
+The current release is **Version 2.0**. The main changes from Version 1.0 are:
+
+1. **Algorithm:** Travel time is now computed using Dijkstra's shortest-path algorithm on an 8-neighbor raster graph instead of the Fast Marching Method (FMM). This change improves year-over-year comparability by eliminating FMM's excessive sensitivity to local structural perturbations.
+2. **New data:** The dataset now covers 1994 to 2025, extending the original 1994–2017 coverage with roads, highways, railroads, and high-speed rail built between 2018 and 2025.
+3. **Data corrections:** Several pre-2018 road and railroad segments have been corrected or updated based on new source materials.
+
+For a detailed list of all changes, see the [changelog](changelog/changelog_v2.0.md).
+
 
 ## Prefecture-to-Prefecture Travel Time
 
@@ -122,7 +132,7 @@ Notes:
 
 This data set records the information for roads and railroads at the **segment** level. A **path** is a named road or railroad (e.g., the Beijing–Shanghai Railway or Beijing–Shijiazhuang Highway). A **segment** is the portion of a path constructed in a given year, represented as a group of **pixels**. Information that varies at the segment level includes rate, the year of construction, usage type, and design codes. See the detailed definitions of "segment" and "path" in Ma and Tang (2024).
 
-All the files are stored in the folder [seg_info](seg_info/). We create three data files for each mode of transportation. These files are as follows:
+All the files are stored in the folder [seg_info](seg_info/). Each mode has three data files:
 1. [segment-level information](https://github.com/malin84/transportation_networks_of_china?tab=readme-ov-file#segment-level-information): year of construction, applicable standard, rates, and parent path.
 2. [segment-year level information](https://github.com/malin84/transportation_networks_of_china?tab=readme-ov-file#segment-year-level-information): usage type by year.
 3. [segment-pixel mapping](https://github.com/malin84/transportation_networks_of_china?tab=readme-ov-file#segment-pixel-mapping): the coordinates of each pixel within a segment.
