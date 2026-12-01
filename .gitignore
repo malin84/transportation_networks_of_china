@@ -6,3 +6,6 @@ CLAUDE.md
 
 # MATLAB generated output
 sample_codes/output/
+
+# macOS metadata
+.DS_Store
