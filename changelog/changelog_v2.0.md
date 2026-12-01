@@ -8,6 +8,7 @@ This document records the changes between **Version 1.0** (the original dataset 
 2. [New Data: 2018 to 2024](#2-new-data-2018-to-2024)
 3. [Modifications to Pre-2018 Data](#3-modifications-to-pre-2018-data)
 4. [Summary Statistics](#4-summary-statistics)
+5. [2025 Update](#5-2025-update)
 
 ---
 
@@ -304,3 +305,106 @@ This section outlines updates to routes built prior to 2018, focusing on three a
 
 We label the original data as **v1.0** and the updated version (with revised routes and algorithms) as **v2.0**. The comparison is available in the linked PDF.
 - [Open the PDF](./time_city_diff_analysis.pdf)
+
+---
+
+# 5. 2025 Update
+
+This update (1) extends the transportation network and travel-time data through **2025**, (2) back-fills segments that opened before 2025 but were missing from the previous release, (3) revises some existing segments, and (4) updates the affected prefecture-pair travel times for 2014–2024. Existing segment IDs are unchanged.
+
+## 5.1 New data: 2025
+
+The 2025 network was digitized from the following map. The data now include the `pixel_info_*_2025.csv` files, the `year_type_2025` column in `seg_year_*.csv`, and the `year_2025` column in the prefecture-pair travel-time files.
+
+| Year | Revision Date | Scale | Publisher |
+|------|---------------|-------|-----------|
+| 2025 | January 2026  | 1:4,500,000 |Sino Map Press|
+
+Segments that opened in 2025: **22** rail and HSR segments (`rail_1020`–`rail_1041`) and **143** highway and national-road segments (`road_4580`–`road_4722`).
+
+## 5.2 Back-filled segments opened before 2025
+
+The following segments opened before 2025 but were missing from the previous release. They are added with their actual opening year, so they are included in the network from that year onward.
+
+### Rail and HSR
+
+| `seg_id` | Opening year | Line | Section | Rate | Usage type | Design speed (km/h) |
+|----------|--------------|------|---------|------|------------|---------------------|
+| `rail_1013` | 2014 | Wari Railway (瓦日铁路) | Huguan County (Changzhi, Shanxi) – Linzhou (Anyang, Henan) | GT1 | goods 2014–2018, both from 2019 | 120 |
+| `rail_1014` | 2015 | Zhunchi Railway (准池铁路) | Waixigou – Shenchi | GT1 | goods | 120–160 |
+| `rail_1015` | 2017 | Quzhou–Jiujiang Railway (衢九铁路) | Wuyuan – Jingdezhen (Jiangxi) | GT1 | both | 200 |
+| `rail_1016` | 2023 | Yanglü Railway (洋吕铁路) | Rudong County – Qidong (Nantong, Jiangsu) | GT2 | both | 120 |
+| `rail_1017` | 2023 | Ningbo–Jinhua Railway (甬金铁路) | Yiwu (Jinhua, Zhejiang) | GT1 | both | 160 |
+| `rail_1018` | 2023 | Ningbo–Jinhua Railway (甬金铁路) | Yiwu (Jinhua) – Yinzhou District (Ningbo, Zhejiang) | GT1 | both | 160 |
+| `rail_1019` | 2024 | Liuhong Railway (柳红铁路) | Liugou Station (Guazhou County, Jiuquan, Gansu) – Hongshaliang coal-mine station (Mazongshan) | DT1 | goods | 80 |
+
+Sources: **[Wari Railway (Wikipedia)](https://zh.wikipedia.org/wiki/%E7%93%A6%E6%97%A5%E9%93%81%E8%B7%AF)**, **[Zhunchi Railway (Wikipedia)](https://zh.wikipedia.org/wiki/%E5%87%86%E6%B1%A0%E9%93%81%E8%B7%AF)**, **[Quzhou–Jiujiang Railway (Wikipedia)](https://zh.wikipedia.org/wiki/%E8%A1%A2%E4%B9%9D%E9%93%81%E8%B7%AF)**.
+
+### Highway and National Road
+
+The mean location is the mean longitude and mean latitude of all pixels of the segment. It is given only to help locate the segment.
+
+| `seg_id` | Opening year | Rate | Mean location (long, lat) |
+|----------|--------------|------|---------------------------|
+| `road_4553` | 2022 | first-rate | 107.73, 30.33 |
+| `road_4554` | 2022 | first-rate | 114.74, 33.02 |
+| `road_4555` | 2022 | first-rate | 126.77, 50.98 |
+| `road_4556` | 2023 | highway | 104.92, 31.58 |
+| `road_4557` | 2023 | highway | 105.44, 29.66 |
+| `road_4558` | 2023 | highway | 106.73, 30.62 |
+| `road_4559` | 2023 | highway | 112.05, 34.66 |
+| `road_4560` | 2023 | highway | 117.52, 36.61 |
+| `road_4561` | 2023 | highway | 117.87, 36.59 |
+| `road_4562` | 2023 | highway | 118.25, 36.56 |
+| `road_4563` | 2023 | highway | 118.78, 36.51 |
+| `road_4564` | 2023 | highway | 119.18, 36.55 |
+| `road_4565` | 2023 | highway | 120.14, 33.76 |
+| `road_4566` | 2024 | first-rate | 110.03, 31.46 |
+| `road_4567` | 2024 | first-rate | 110.91, 40.29 |
+| `road_4568` | 2024 | highway | 100.49, 26.07 |
+| `road_4569` | 2024 | highway | 103.38, 27.33 |
+| `road_4570` | 2024 | highway | 103.96, 28.56 |
+| `road_4571` | 2024 | highway | 103.50, 35.64 |
+| `road_4572` | 2024 | highway | 105.85, 29.10 |
+| `road_4573` | 2024 | highway | 106.10, 29.20 |
+| `road_4574` | 2024 | highway | 111.27, 26.93 |
+| `road_4575` | 2024 | highway | 115.03, 29.84 |
+| `road_4576` | 2024 | highway | 115.46, 29.88 |
+| `road_4577` | 2024 | highway | 117.27, 39.22 |
+| `road_4578` | 2024 | highway | 117.50, 39.24 |
+| `road_4579` | 2024 | highway | 109.65, 31.54 |
+
+
+## 5.3 Revisions to existing segments
+
+**Wari Railway (瓦日铁路), `rail_738`–`rail_746`.** The rate changes from GT1G to GT1, and `year_std` changes from 2017 to 2006. In addition:
+* *Usage type*: changes from goods to both from 2019 onward, so these segments enter the passenger-rail network in 2019.
+* *Design speed*: the design speed of `rail_746` (26 pixels) rises from 80 to 120 km/h on 4 pixels and from 100 to 160 km/h on 22 pixels, from 2014 onward. The design speeds of `rail_738`–`rail_745` are unchanged.
+
+**Pixel mappings.** The pixels of 9 rail and 21 road segments are revised. Pixels are added to all of them except `road_2640`, which loses 6 pixels. The number of pixels added (+) or removed (−) is in parentheses.
+* *Rail*: `rail_46` (+1), `rail_424` (+13), `rail_664` (+1), `rail_707` (+2), `rail_708` (+3), `rail_726` (+4), `rail_801` (+2), `rail_804` (+1), `rail_818` (+3).
+* *Road*: `road_6` (+2), `road_558` (+2), `road_564` (+1), `road_739` (+1), `road_814` (+7), `road_879` (+1), `road_1020` (+4), `road_1036` (+1), `road_1082` (+2), `road_1110` (+1), `road_1117` (+3), `road_1157` (+6), `road_1194` (+1), `road_1410` (+1), `road_1917` (+7), `road_2030` (+1), `road_2628` (+1), `road_2640` (−6), `road_2848` (+1), `road_4156` (+4), `road_4423` (+1).
+
+These pixel revisions also apply to the pixel-level files of earlier years in which the segments are in use, including years before 2014.
+
+## 5.4 Revised prefecture-pair travel times, 2014–2024
+
+Because the back-filled segments (Section 5.2) enter the network in their opening year and some existing segments are revised (Section 5.3), the prefecture-pair travel times for some earlier years differ from the previous release. The table compares the two releases pair by pair (matched by `origin` and `destination`) and counts the pairs that changed by more than $10^{-6}$ hours.
+
+| File | Years revised | Pairs changed per year | Largest absolute change (hours) |
+|------|---------------|------------------------|---------------------------------|
+| `time_cost_prefecture_pair_rail_good.csv` | 2014–2024 | 1,114–1,224 | 2.55 |
+| `time_cost_prefecture_pair_rail_pass.csv` | 2017–2024 | 278–1,964 | 1.29 |
+| `time_cost_prefecture_pair_road.csv` | 2022–2024 | 547–1,497 | 0.31 |
+
+Notes:
+* *File*: the prefecture-pair travel-time file in `pref_pair/`. Each file covers the same 38,781 prefecture pairs in both releases.
+* *Years revised*: the years in which at least one prefecture pair changed. They run from the opening year of the earliest back-filled segment that the mode can use to 2024: 2014 for freight rail (Wari Railway, `rail_1013`), 2017 for passenger rail (Quzhou–Jiujiang Railway, `rail_1015`; the Wari Railway carries passengers only from 2019, and the Zhunchi and Liuhong railways are freight-only), and 2022 for roads (`road_4553`–`road_4555`).
+* *Pairs changed per year*: the smallest and the largest number of prefecture pairs, across the revised years, whose travel time changed by more than $10^{-6}$ hours.
+* *Largest absolute change (hours)*: the largest absolute difference between the two releases, over all prefecture pairs and revised years. Every revised travel time is shorter than in the previous release.
+
+In all other years, no prefecture pair changed by more than $10^{-6}$ hours.
+
+## 5.5 Segment IDs
+
+All segment IDs of the previous release (`rail_1`–`rail_1012` and `road_1`–`road_4552`) still refer to the same segments. Every segment added in this update, whether back-filled or opened in 2025, is appended after the existing ranges (`rail_1013`–`rail_1041` and `road_4553`–`road_4722`). The same IDs are used in `seg_info_*.csv`, `seg_year_*.csv`, `seg_pixel_*.csv`, and all `pixel_info_*.csv` files. Segment IDs therefore no longer follow the opening year; use the `year` column in `seg_info_*.csv` for the opening year.
