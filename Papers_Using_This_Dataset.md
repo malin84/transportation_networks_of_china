@@ -2,11 +2,13 @@
 
 This document tracks academic publications that have used the dataset in analysis.
 
-Last updated: [2026-11-26]
+Last updated: [2026-12-07]
 
 ---
 
 ### 2026
+**[22]** Li, Y., Wang, C., Yue, J., & Huang, Q. (2026). The China–Europe Railway Express and urban export-structure upgrading: Local capabilities and spatial spillovers. **Systems**, 14(12), 1556. <https://doi.org/10.3390/systems14121556>
+
 **[21]** Sui, G., Niu, G., Yang, Y., Li, Y., Cai, S., Li, P., & Wang, H. (2026). Ecosystem service trade-offs, synergies and environmental associations in the agricultural landscape of the Sanjiang Plain, China. **Remote Sensing**, 18(23), 4046. <https://doi.org/10.3390/rs18234046>
 
 **[20]** Hong, H., Shi, Y., Li, Z., & Chen, K. (2026). Harvesting the concrete: Urban expansion and agricultural land productivity. **Regional Science and Urban Economics**, 104303. <https://doi.org/10.1016/j.regsciurbeco.2026.104303>
