@@ -48,7 +48,7 @@ The main changes from Version 1.0 to Version 2.0 are:
 
 1. **Algorithm:** Travel time is now computed using Dijkstra's shortest-path algorithm on an 8-neighbor raster graph instead of the Fast Marching Method (FMM). This change improves year-over-year comparability by eliminating FMM's excessive sensitivity to local structural perturbations.
 2. **New data:** The coverage was extended from the original 1994–2017 to 1994–2024, adding roads, highways, railroads, and high-speed rail built between 2018 and 2024.
-3. **Data corrections:** Several pre-2018 road and railroad segments have been corrected or updated based on new source materials.
+3. **Data revisions:** Several pre-2018 road and railroad segments have been corrected or updated based on new source materials.
 
 For a detailed list of all changes, see the [changelog](changelog/changelog.md).
 
