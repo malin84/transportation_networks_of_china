@@ -1,18 +1,26 @@
 # Changelog: Version 1.0 to Version 2.1
 
-This document records the changes between **Version 1.0** (the original dataset published with Ma and Tang, 2024) and **Version 2.0**, and between Version 2.0 and **Version 2.1** (the current dataset). The three main changes in Version 2.0 are: (1) replacing the Fast Marching Method with Dijkstra's algorithm for computing travel times, (2) extending the data from 2018 to 2024, and (3) correcting and supplementing the pre-2018 data. The changes in Version 2.1 are described in [Section 5](#5-2025-update).
+This document records the changes between **Version 1.0** (the original dataset published with Ma and Tang, 2024) and **Version 2.0**, and between Version 2.0 and **Version 2.1** (the current dataset). The three main changes in Version 2.0 are: (1) replacing the Fast Marching Method with Dijkstra's algorithm for computing travel times, (2) extending the data from 2018 to 2024, and (3) correcting and supplementing the pre-2018 data. The changes in Version 2.1 are described in [Version 2.0 to Version 2.1](#version-20-to-version-21).
 
 ## Table of Contents
 
-1. [Changes to Algorithm](#1-changes-to-algorithm)
-2. [New Data: 2018 to 2024](#2-new-data-2018-to-2024)
-3. [Modifications to Pre-2018 Data](#3-modifications-to-pre-2018-data)
-4. [Summary Statistics](#4-summary-statistics)
-5. [2025 Update](#5-2025-update)
+1. [Version 1.0 to Version 2.0](#version-10-to-version-20)
+    1. [Changes to Algorithm](#11-changes-to-algorithm)
+    2. [New Data: 2018 to 2024](#12-new-data-2018-to-2024)
+    3. [Modifications to Pre-2018 Data](#13-modifications-to-pre-2018-data)
+    4. [Summary Statistics](#14-summary-statistics)
+2. [Version 2.0 to Version 2.1](#version-20-to-version-21)
+    1. [New data: 2025](#21-new-data-2025)
+    2. [Back-filled segments opened before 2025](#22-back-filled-segments-opened-before-2025)
+    3. [Revisions to existing segments](#23-revisions-to-existing-segments)
+    4. [Revised prefecture-pair travel times, 2014–2024](#24-revised-prefecture-pair-travel-times-20142024)
+    5. [Segment IDs](#25-segment-ids)
 
 ---
 
-# 1. Changes to Algorithm
+# Version 1.0 to Version 2.0
+
+## 1.1 Changes to Algorithm
 
 We initially used the **Fast Marching Method (FMM)** to generate travel-time (or distance) fields. FMM formulates the propagation process via the Eikonal equation $|\nabla T(\mathbf{x})| \cdot F(\mathbf{x})=1$ and advances the wavefront using a **narrow-band** strategy with an **upwind discretization**. When the speed field $F(\mathbf{x})$ is smooth and strictly positive and the discretization is monotone, FMM provides an efficient approximation to an isotropic, continuous "all-directions" travel-time solution. However, under our rasterized network representation and year-to-year comparison framework, FMM exhibits an unacceptable drawback: **excessive sensitivity of the numerical solution to local structural perturbations**. Even when a given road segment does not change, construction or modification of nearby roads alters the set of globally optimal routes. In our implementation, the narrow-band marching procedure relies on local updates and acceptance order, so structural changes to nearby segments can induce unstable reordering of wavefront updates, producing disproportionate fluctuations in travel times and reducing reproducibility across years. Because our analysis critically relies on robust measurement of annual network changes, this sensitivity constitutes a methodological bottleneck.
 
@@ -22,11 +30,11 @@ Adopting Dijkstra's algorithm does not impose a prohibitive computational burden
 
 ---
 
-# 2. New Data: 2018 to 2024
+## 1.2 New Data: 2018 to 2024
 
 We have added new data for 2018–2024, covering high-speed rail (HSR), conventional rail, highways, and national roads. The data sources are listed below.
 
-## Main source
+### Main source
 | Year | Revision Date | Scale | Publisher |
 |------|---------------|-------|-----------|
 | 2018 | January 2019  | 1:4,500,000 |Sino Map Press|
@@ -37,19 +45,19 @@ We have added new data for 2018–2024, covering high-speed rail (HSR), conventi
 | 2023 | July 2024     | 1:6,000,000 |Sino Map Press|
 | 2024 | January 2025  | 1:6,000,000 |Sino Map Press|
 
-## Other sources
+### Other sources
 
-### China Transportation Atlas (Revised April 2025 and March 2023)
+#### China Transportation Atlas (Revised April 2025 and March 2023)
 
 ---
 
-# 3. Modifications to Pre-2018 Data
+## 1.3 Modifications to Pre-2018 Data
 
 This section outlines updates to routes built prior to 2018, focusing on three areas: previously omitted routes, changes in usage type, and other corrections.
 
-## Previously omitted
+### Previously omitted
 
-### Rail and HSR
+#### Rail and HSR
 
 **1917**
 
@@ -182,7 +190,7 @@ This section outlines updates to routes built prior to 2018, focusing on three a
 * In **2017**, in **Zhejiang**, the **Quzhou–Jiujiang Railway** runs from **Quzhou to Wuyuan**, serves **both passenger and freight**, and has a design speed of **200 km/h**. Sources: **[Wikipedia](https://zh.wikipedia.org/wiki/%E8%A1%A2%E4%B9%9D%E9%93%81%E8%B7%AF)**.
 * In **2017**, in **Shandong**, the **Longyan Railway** runs from **Longkou to Yantai**, serves **both passenger and freight**, and has a design speed of **160 km/h**. Sources: **[Wikipedia](https://zh.wikipedia.org/wiki/%E9%BE%99%E7%83%9F%E9%93%81%E8%B7%AF) / [Baidu Baike](https://baike.baidu.com/item/%E9%BE%99%E7%83%9F%E9%93%81%E8%B7%AF/2762094)**.
 
-### Highway and National Road
+#### Highway and National Road
 
 **2013**
 
@@ -195,9 +203,9 @@ This section outlines updates to routes built prior to 2018, focusing on three a
 * In **2017**, **Zhejiang** added **two** new **highway segments** in **Hangzhou**.
 * In **2017**, **Fujian** added a new **highway segment** in **Luoyuan**.
 
-## Type changes
+### Type changes
 
-### Rail and HSR
+#### Rail and HSR
 
 **1903**
 
@@ -267,9 +275,9 @@ This section outlines updates to routes built prior to 2018, focusing on three a
 
 * In **2012**, in **Chongqing**, the **Wuhan–Yichang railway** runs from **Wuhan to Yichang**, serves **both passenger and freight**, and has a design speed of **200 km/h**. Source: **[Wikipedia](https://zh.wikipedia.org/wiki/%E6%B1%89%E5%AE%9C%E9%93%81%E8%B7%AF)**.
 
-## Other corrections
+### Other corrections
 
-### Rail and HSR
+#### Rail and HSR
 
 **1994**
 
@@ -301,18 +309,18 @@ This section outlines updates to routes built prior to 2018, focusing on three a
 
 ---
 
-# 4. Summary Statistics
+## 1.4 Summary Statistics
 
 We label the original data as **v1.0** and the updated version (with revised routes and algorithms) as **v2.0**. The comparison is available in the linked PDF.
 - [Open the PDF](./time_city_diff_analysis.pdf)
 
 ---
 
-# 5. 2025 Update
+# Version 2.0 to Version 2.1
 
 This update, released as **v2.1**, (1) extends the transportation network and travel-time data through **2025**, (2) back-fills segments that opened before 2025 but were missing from the previous release, (3) revises some existing segments, and (4) updates the affected prefecture-pair travel times for 2014–2024. Existing segment IDs are unchanged.
 
-## 5.1 New data: 2025
+## 2.1 New data: 2025
 
 The 2025 network was digitized from the following map. The data now include the `pixel_info_*_2025.csv` files, the `year_type_2025` column in `seg_year_*.csv`, and the `year_2025` column in the prefecture-pair travel-time files.
 
@@ -322,7 +330,7 @@ The 2025 network was digitized from the following map. The data now include the 
 
 Segments that opened in 2025: **22** rail and HSR segments (`rail_1020`–`rail_1041`) and **143** highway and national-road segments (`road_4580`–`road_4722`).
 
-## 5.2 Back-filled segments opened before 2025
+## 2.2 Back-filled segments opened before 2025
 
 The following segments opened before 2025 but were missing from the previous release. They are added with their actual opening year, so they are included in the network from that year onward.
 
@@ -375,7 +383,7 @@ The mean location is the mean longitude and mean latitude of all pixels of the s
 | `road_4579` | 2024 | highway | 109.65, 31.54 |
 
 
-## 5.3 Revisions to existing segments
+## 2.3 Revisions to existing segments
 
 **Wari Railway (瓦日铁路), `rail_738`–`rail_746`.** The rate changes from GT1G to GT1, and `year_std` changes from 2017 to 2006. In addition:
 * *Usage type*: changes from goods to both from 2019 onward, so these segments enter the passenger-rail network in 2019.
@@ -387,9 +395,9 @@ The mean location is the mean longitude and mean latitude of all pixels of the s
 
 These pixel revisions also apply to the pixel-level files of earlier years in which the segments are in use, including years before 2014.
 
-## 5.4 Revised prefecture-pair travel times, 2014–2024
+## 2.4 Revised prefecture-pair travel times, 2014–2024
 
-Because the back-filled segments (Section 5.2) enter the network in their opening year and some existing segments are revised (Section 5.3), the prefecture-pair travel times for some earlier years differ from the previous release. The table compares the two releases pair by pair (matched by `origin` and `destination`) and counts the pairs that changed by more than $10^{-6}$ hours.
+Because the back-filled segments (Section 2.2) enter the network in their opening year and some existing segments are revised (Section 2.3), the prefecture-pair travel times for some earlier years differ from the previous release. The table compares the two releases pair by pair (matched by `origin` and `destination`) and counts the pairs that changed by more than $10^{-6}$ hours.
 
 | File | Years revised | Pairs changed per year | Largest absolute change (hours) |
 |------|---------------|------------------------|---------------------------------|
@@ -405,6 +413,6 @@ Notes:
 
 In all other years, no prefecture pair changed by more than $10^{-6}$ hours.
 
-## 5.5 Segment IDs
+## 2.5 Segment IDs
 
 All segment IDs of the previous release (`rail_1`–`rail_1012` and `road_1`–`road_4552`) still refer to the same segments. Every segment added in this update, whether back-filled or opened in 2025, is appended after the existing ranges (`rail_1013`–`rail_1041` and `road_4553`–`road_4722`). The same IDs are used in `seg_info_*.csv`, `seg_year_*.csv`, `seg_pixel_*.csv`, and all `pixel_info_*.csv` files. Segment IDs therefore no longer follow the opening year; use the `year` column in `seg_info_*.csv` for the opening year.
