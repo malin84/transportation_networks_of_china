@@ -2,11 +2,13 @@
 
 This document tracks academic publications that have used the dataset in analysis.
 
-Last updated: [2026-12-12]
+Last updated: [2026-12-22]
 
 ---
 
 ### 2026
+**[24]** Zhang, H., & Cui, Y. (2026). Robust GIS-based screening of heritage–environment sensitivity under urban expansion: Model-specification testing and planning-oriented prioritisation. **ISPRS International Journal of Geo-Information**, 15(12), 576. <https://doi.org/10.3390/ijgi15120576>
+
 **[23]** Sun, Y., & Jing, K. (2026). Detours from education? The unintended impact of highways on human capital investment in China. **Regional Science and Urban Economics**, 104316. <https://doi.org/10.1016/j.regsciurbeco.2026.104316>
 
 **[22]** Li, Y., Wang, C., Yue, J., & Huang, Q. (2026). The China–Europe Railway Express and urban export-structure upgrading: Local capabilities and spatial spillovers. **Systems**, 14(12), 1556. <https://doi.org/10.3390/systems14121556>
