@@ -7,10 +7,10 @@ Last updated: [2027-01-01]
 ---
 
 ### 2027
-**[25]** Wu, Q., Qiang, K., Xu, Y., Su, F., Hu, Q., Zhou, B., Li, M., Si, B., Li, P., Li, H., Shi, Z., & He, H. (2027). A dominant-response identification framework for spatial diagnosis of cultivated land fragmentation: A case study of the Yellow River Basin. **GIScience & Remote Sensing**, 64(1), 2783857. <https://doi.org/10.1080/15481603.2026.2783857>
+**[26]** Wu, Q., Qiang, K., Xu, Y., Su, F., Hu, Q., Zhou, B., Li, M., Si, B., Li, P., Li, H., Shi, Z., & He, H. (2027). A dominant-response identification framework for spatial diagnosis of cultivated land fragmentation: A case study of the Yellow River Basin. **GIScience & Remote Sensing**, 64(1), 2783857. <https://doi.org/10.1080/15481603.2026.2783857>
 
 ### 2026
-**[26]** Tian, L., & Yu, Y. (2026). Geographic integration and firm exports: Evidence from China. **Journal of the European Economic Association**. <https://doi.org/10.1093/jeea/jvag073>
+**[25]** Tian, L., & Yu, Y. (2026). Geographic integration and firm exports: Evidence from China. **Journal of the European Economic Association**. <https://doi.org/10.1093/jeea/jvag073>
 
 **[24]** Zhang, H., & Cui, Y. (2026). Robust GIS-based screening of heritage–environment sensitivity under urban expansion: Model-specification testing and planning-oriented prioritisation. **ISPRS International Journal of Geo-Information**, 15(12), 576. <https://doi.org/10.3390/ijgi15120576>
 
